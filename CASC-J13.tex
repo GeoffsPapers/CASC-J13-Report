@@ -986,12 +986,13 @@ In addition to the ranking data, other measures are made and presented in the re
       cores.
       The raw core usage is the ratio of CPU time to wall clock time used, and the average core
       usage is over the problems solved with a raw core usage greater than 1.0.
+      (It is understood that some solutions might have used multiple cores even if the raw
+      core usage is less than 1.0, due to the wall clock overhead of loading the system and 
+      reading the problem.)
       The competition ran on octa-core computers, thus the maximal core usage was 8.0.
-      The ability to solve problems quickly before multi-core search is used is also of interest.
-      The number of problems solved with a raw core usage less than 1.0 is noted as an imprecise
-      cutoff for separating proofs that are found in preprocessing on a single core, from proofs
-      found later after multi-core search has started. 
-      It is understood that some systems use multiple cores from before 1~s.
+      % The ability to solve problems quickly before multi-core search is used is also of interest.
+      % The number of problems solved with a raw core usage less than 1.0 is an imprecise count
+      % of the number of proofs that are found in preprocessing on a single core --
 \item The \textit{granularity} measures the extent to which inference steps combine multiple 
       parent formulae into a single inferred formula.
       The granularity of a proof is the maximal number of parents in an inference, and the 
@@ -1037,7 +1038,7 @@ the number of problems solved without considering solution output,
 the average wall clock time taken over the problems solved,
 the state-of-the-art contribution,
 the (micro-)\allowbreak efficiency,
-the core usage/the number of problems solved with core usage greater than 1.0,
+the core usage/the number of problems solved with a raw core usage greater than 1.0,
 the proof granularity,
 the number of problems uniquely solved,
 the number of new problems solved,
@@ -1128,7 +1129,7 @@ it learns new clauses.''
 % This made it possible to extend the Vampire refutation with the CaDiCaL refutation.
 The developer admitted that although: ``the dreaded "avatar sat refutation" is no more. The 
 even-more-dreaded "avatar smt refutation" remains at large.'', which is because that rule
-is used only for proofs involving arithmetic, as in the TFA division of \LAST{}.
+is used for only proofs involving arithmetic, as in the TFA division of \LAST{}.
 
 The individual problem results (without considering proof output) show that
 11 problems were unsolved,
@@ -1305,13 +1306,13 @@ allocated to each, would solve 383 problems.
 Table~\ref{FOFSummary} summarizes the results of the FOF division.
 As in \LAST{}, the Vampires dominated the division, but this year there is clear progress
 from the previous version of the system to the new version.
-One of the Vampire developers explained: ``most of the improvement between 5.0 and 5.0.1 comes 
-from the addition of the neurally guided clause-selection strategies~\cite{Sud25} \ldots~Since 
-we solve many hard (previously unsolved) problems with the neurally guided strategies, I think 
-a key was to submit the new version of Vampire early, for the problem rating, so that these 
-problems would become eligible for CASC and could showcase the improvement.''
+One of the Vampire developers explained: ``\ldots~most of the improvement between 5.0 and 5.0.1 
+comes from the addition of the neurally guided clause-selection strategies~\cite{Sud25} 
+\ldots~Since we solve many hard (previously unsolved) problems with the neurally guided 
+strategies, I think a key was to submit the new version of Vampire early, for the problem rating, 
+so that these problems would become eligible for CASC and could showcase the improvement.''
 Table~\ref{FOFSummary} and the results plot\footnote{%
-\url{https://tptp.org/CASC/J13/WWWFiles/ResultsPlots.html\#FOFProblems}} show clear grouping
+\url{https://tptp.org/CASC/J13/WWWFiles/ResultsPlots.html\#FOFProblems}} shows clear grouping
 of the systems, but the grouping has changed since \LAST{}.
 In \LAST{} there were three groups: the Vampires, a middle group of six systems including E, 
 iProver, Drodi, and Zipperposition, then a lower group of four systems.
@@ -1399,14 +1400,14 @@ This can be seen in the results plot, with E having a sharper upwards swing than
 mrs also had a high efficiency relative to its ranking.
 FindProof had the highest core usage, using multiple cores in all the problems it solved.
 LisaST used multiple cores for most of the problems it solved, which is the intention of
-the system design as the developer explained: ``there are 8 built-in strategies, and it 
-always runs the 8 in parallel''.
-Drodi also had high core usage, and solved 89 problems with a raw core usage less than 1.0.
-The developer of Drodi provided analysis of the first five and last five problems solved in 
-less than 1~s, revealing that eight of those 10 proofs were found during multi-core search.
-He explained: ``These results suggest that more than one core is used in most of the problems 
-solved in under 1 second and in some cases even a significant number of cores are used.''
-ASKED OSCAR FOR MORE.
+the system design as the developer explained: ``\ldots~there are 8 built-in strategies, and it 
+always runs the 8 in parallel.''
+Drodi also had high core usage, and is believed to have used multiple cores in more than 126
+problems.
+The developer of Drodi explained: ``\ldots~Drodi starts measuring wall clock and CPU time
+once the problem has been read and the real solving process starts \ldots~I can confirm that 
+most of the problems {\em [with a raw core usage less than 1.0]} I have checked were solved using 
+multiple cores.''
 Several of the systems, in particular Connect++, SATResetCoP, and VIP, had high average wall 
 clock times and no core usage.
 % The developers of the systems said respectively: ``There could be a few possible reasons for 
@@ -1425,13 +1426,13 @@ iProver had eight proofs with a granularity of over 1000, three of which were ov
 the maximum being 12651.
 As was the case in \LAST{}, iProver's use of Z3 finish refutations is the common culprit,
 seen in iProver's inference rule \smalltt{smt\_impl\_just}.
-SATResetCoP's proof structure always contains a formulae that is the conjunction of the axioms
+SATResetCoP's proof structure always contains a formula that is the conjunction of the axioms
 and negated conjecture, i.e., the granularity of the proof is the size of the problem.
 The problem \smalltt{CSR058+3} has 8006 formulae, and thus the granularity of SATResetCoP's proof 
 is 8006.
 Outliers such as these contributed to SATResetCoP's higher granularity value.
 The developer said (about these formulae): ``This is generated by the certificate generator, and 
-not by SATResetCoP instead. It might be not crucial for the final output.''
+not by SATResetCoP itself. It might not be crucial for the final output.''
 % , average 531, median 44.
 % ASKED ILIES ABOUT THIS BROKEN PROOF
 % (only VIP has one proof with a maximal of one parent
@@ -1469,10 +1470,10 @@ the other systems.
 \subsection{The FNT Division}
 \label{FNT}
 
-The FNT division return to \THIS{} after two years on hiatus.
+The FNT division returned to \THIS{} after two years on hiatus.
 The winner from CASC-29 in 2023 was entered as the previous winner.
 Table~\ref{FNTSummary} summarizes the results.
-Vampire~5.0.1 came out ahead of the other systems, by a large margin, surpassing Vampire~4.8
+Vampire~5.0.1 came out ahead of the other systems by a large margin, surpassing Vampire~4.8
 that had come out way ahead in CASC-29.
 The key to the Vampires' success was strategy scheduling that tries to saturate the clause
 set and alternatively find a finite model.
@@ -1641,10 +1642,10 @@ to Vampire~4.9 winning the UEQ division of CASC-J12 in 2024, and remains in Vamp
 It's value is well appreciated by the Vampire developers, one of whom said: ``tgt-ground 
 {\em [the goal directed technique]} is definitely worth having. We are actually considering 
 baking it into the default strategy.''
-E also tried to adopt the idea, but sadly, as the developer explained: ``my hack for CASC was 
-in vain ;-). I carefully added the goal-directed transformation strategy to every search schedule,
-but \ldots the preprocessing schedules are now separate data structures, and the transformation 
-was only relevant in preprocessing''.
+E also tried to adopt the idea, but sadly, as the developer explained: ``\ldots~my hack for CASC 
+was in vain ;-). I carefully added the goal-directed transformation strategy to every search 
+schedule, but \ldots~the preprocessing schedules are now separate data structures, and the 
+transformation was only relevant in preprocessing''.
 
 FindProof, mrs, and Prover9 failed to output acceptable proofs for all problems solved.
 FindProof simply did not output any proof for 18 problems, and mrs output one proof with syntax 
@@ -2048,7 +2049,7 @@ that race for a solution.
 Threads share a single clause stack that remains unconflicted due to the atomicity of the 
 content-based hashing scheme.
  
-\textbf{mrs}~\cite{Rol26} is is an automated theorem prover for first-order logic with equality. 
+\textbf{mrs}~\cite{Rol26} is an automated theorem prover for first-order logic with equality. 
 It implements the superposition calculus~\cite{BG94} in a given-clause loop, with ordered 
 resolution, factoring, equality resolution, equality factoring, and paramodulation, all oriented 
 by KBO or LPO with rarity-based symbol precedence. 
@@ -2247,8 +2248,8 @@ This is in agreement with the requirements of the ProoVer competition described 
 Section~\ref{ProoVer}.
 Secondly, users of ATP systems can reasonably expect proofs to not use TPTP language features
 that are not supported by the language used for the problem.
-For example, proofs for FOF problems should not use THF higher-order features, and if that
-restriction is observed then the proofs can be expected to be written in FOF.
+For example, proofs for FOF problems should not use THF higher-order features -- the proofs can 
+be expected to be written in FOF.
 To that end requirement 16 below will be added.
 
 The requirements for \NEXT{} will include: 
@@ -2305,7 +2306,7 @@ For \NEXT{} the requirements will be made more precise:
 \item[5.] Models must show all and only relevant information.
 \item[6.] Use of the TPTP format for interpretations is encouraged.
 \end{packed_enumerate}
-Models will syntax checked using the BNF-based parser and the TPTP4X parser.
+Models will be syntax checked using the BNF-based parser and the TPTP4X parser.
 
 %--------------------------------------------------------------------------------------------------
 %% \subsection{What is a Proof?}
@@ -2448,7 +2449,7 @@ Theorem Proving (ATP) systems.
 \THIS{} fulfilled its objectives by evaluating the relative capabilities of ATP systems,
 and stimulating development and interest in ATP.
 The highlight of \THIS{} was the large number of newcomers who provided counterpoints for the
-systems that have been enetered for many years.
+systems that have been entered for many years.
 The lowlight was the number of syntactically and structurally flawed proofs, which hopefully will
 motivate developers to pay more attention to this aspect of their ATP systems.
 Despite the continued dominance of the Vampire systems, the developer and user communities have
