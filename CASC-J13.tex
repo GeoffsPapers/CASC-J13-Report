@@ -70,9 +70,17 @@
 %\subtitle{Subtitle}
 \maketitle
 %
+% \begin{aug}
+% \author[A]{\fnms{Anonymous} \snm{Anonymous} \ead[label=e1]{anon@anon.anon} \thanks{Corresponding author. \printead{e1}. Work done Anonymously}}
+% \address[A]{Anonymous, \orgname{Anonymous}, \cny{Anonymous}
+% \printead[presep={\\}]{e1}}
+% \end{aug}
+% \runauthor{Anonymous}
 \begin{aug}
-\author[A]{\fnms{Anonymous} \snm{Anonymous} \ead[label=e1]{anon@anon.anon} \thanks{Corresponding author. \printead{e1}. Work done Anonymously}}
-\address[A]{Anonymous, \orgname{Anonymous}, \cny{Anonymous}
+\author[A]{\fnms{Geoff} \snm{Sutcliffe} \ead[label=e1]{geoff@tptp.org} \thanks{Corresponding author. \printead{e1}. 
+Work done while at the APRe group, TU Wien, Austria.
+}}
+\address[A]{Department of Computer Science, \orgname{University of Miami}, \cny{USA}
 \printead[presep={\\}]{e1}}
 \end{aug}
 \runauthor{Anonymous}
@@ -498,7 +506,7 @@ The problems have to meet certain criteria to be eligible for use:
 \begin{packed_itemize}
 \item The TPTP tags problems that are designed specifically to be suited or ill-suited to some ATP
       system, calculus, or control strategy as \textit{biased} (typically based on information from
-      the person who contributed the problem).
+      the person who contributed the problems).
       They are excluded from the competition.
 \item The problems must be syntactically non-prop\-osi\-tional.
 \item The TPTP uses system performance data in the Thousands of Solutions from Theorem Provers
@@ -923,7 +931,7 @@ whether or not the problem was solved,
 whether or not a solution (proof or model) was output,
 the CPU and wall clock times taken to solve the problem and the times taken to output the
 solution (taken from the time stamps prepended to each line of the system's \smalltt{stdout}
-by te \smalltt{runsolver} utility~\ref{Rou11} used in StarExec),
+by te \smalltt{runsolver} utility~\cite{Rou11} used in StarExec),
 and
 the maximal number of parents in any inference.
 The systems are ranked according to the number of problems solved with an acceptable solution 
@@ -2466,8 +2474,8 @@ Despite the continued dominance of the Vampire systems, the developer and user c
 remained engaged with CASC.
 A key to this is CASC's stimulating and interactive nature: a live competition run during one day 
 of the conference that provides opportunities for developers, users, and observers to interact.
-For \NEXT{} when vibe-coded systems come into play there will be some new excitement and possible
-upsets, including vibe-coded systems that can realistically compete against Vampire.
+For \NEXT{}, when vibe-coded systems will come into play, there will be some new excitement and 
+possible upsets, including systems that can realistically compete with Vampire.
 
 While the design of CASC is mature and stable, each year's experiences lead to ideas for changes
 and improvements.

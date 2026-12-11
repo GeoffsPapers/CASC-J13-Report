@@ -55,11 +55,10 @@ Provide a reference for runsolver (JSAT system description).\
 Section 6\
 \
 Vampire 5.0.1 ranked first in all divisions, with quite a margin.\
-\
 Could you comment the domination of a single system on CASC?\
 \
 *** 
-\f2\i There is not much to say - they are good, and have many people working on the syste, That said, I expect we'll see some upsets in 2027 when vibe-coded systems come into play. I have made a comment to that effect in the conclusion.
+\f2\i There is not much to say - they are good, and have many people working on the syste, That said, I expect we'll see some upsets in 2027 when vibe-coded systems come into play. I have made a comment to that effect in the Conclusion: "For CASC-31, when vibe-coded systems will come into play, there will be some new excitement and possible upsets, including systems that can realistically compete with Vampire."
 \f1\i0 \
 \
 Did you consider to put in hiatus the participation of Vampire to the competition (i.e. to move it to the demonstration division) to foster the development of the other systems?\
@@ -97,16 +96,14 @@ In Table 8, I do not think that columns \\delta Loss and Progress are meaningful
 The authors are comparing apples and oranges here: the benchmarks are not the same for CASC-30 and CASC-J13. As such, there is no fair way to combine the results obtained during the two events. I would drop those two columns from the final version of the paper.\
 \
 *** 
-\f2\i On reflection, I agree "Progress" might not be meaningful. I have removed it. I have explained why 
+\f2\i On reflection, I agree "Progress" might not be meaningful, and I have removed it. I have explained why 
 \f3 \cf2 \uc0\u8710   
 \f2 \cf0 Loss makes sense: "Note that Loss % is scaled wrt the numbers of problems Solved, which means the Loss % values are comparable between the two competitions' different problem sets.\
-\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
-\cf0 A reduction in Loss, indicated by a negative 
+A reduction in Loss, indicated by a negative 
 \f3 \cf2 \uc0\u8710   
 \f2 \cf0 Loss, indicates improvement from CASC-30 to CASC-J13."
 \f1\i0 \
-\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
-\cf0 \
+\
 
 \f0\b Reviewer: 2\
 
@@ -116,8 +113,10 @@ The paper summarizes the results, status, and progress of CASC (CADE ATP System 
 \
 Overall, the present paper is fine in its current form and I have only minor remarks.\
 \
-\ul Comments/Minors:\
-\ulnone \
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+\cf0 \ul \ulc0 Comments/Minors:\
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+\cf0 \ulnone \
 - It was not entirely clear to me whether the progress is measured in terms of different problem sets? If I understand correctly, that is actually the case, so maybe clarify this in the table caption?\
 \
 *** 
@@ -129,12 +128,14 @@ A reduction in Loss, indicated by a negative
 \
 - Table 8: Progress measure is a bit confusing in value. Why do solvers get a negative value if they solve much more instances? and the loss negative if more are.\
 \
-*** TO DO\
+*** 
+\f2\i The Progress measure has been removed, based on comments in the other review.
+\f1\i0 \
 \
 - Granularity: does it make sense to report min,mean,median as well. From the competition standpoint the max is the main relevant one, but maybe could become more interesting in combination with external expenses?\
 \
 *** 
-\f2\i It would be interesting, but I feel that would place too much emphasis on the value in the results tables. 
+\f2\i It would be interesting, but I feel that would place too much emphasis on granularity in the results tables. 
 \f1\i0 \
 \
 - Is there an idea in the community how to gain more instances?\
@@ -164,7 +165,7 @@ A reduction in Loss, indicated by a negative
 - I\'92m wondering whether it would be interesting to have DOIs for submitters for their artifacts/software.\
 \
 *** 
-\f2\i Nice idea. I would like to have references with DOIs for all the systems. Unfortunately on a few have Zenodo entries, some others have Github pages, and some have nothing. I don't want to have uneven referencing for the systems, and I don't want impose more work on the developers. Note that all the systems' sources and descriptions (with relevant refernces) are on the competition website.
+\f2\i Nice idea. I would like to have references with DOIs for all the systems. Unfortunately only a few have Zenodo entries, some others have Github pages, and some have nothing. I don't want to have uneven referencing for the systems, and I don't want to impose more work on the developers. Note that all the systems' sources and descriptions (with relevant references) are on the competition website.
 \f1\i0 \
 \
 - if there are less extreme outliers as in the previous iterations more details could be interesting?\
@@ -176,7 +177,7 @@ A reduction in Loss, indicated by a negative
 - Are the certificate checkers themselves verified or could they be easily buggy as well? Is this a relevant case?\
 \
 *** 
-\f2\i The checkers are not verified (as far as I know), and like all software could be buggy. This is beyond the scope of theis paper, but might be addressed in the separate paper about ProoVer that has been submitted. I'll pass on this question to the authors of that paper.
+\f2\i The checkers are not verified (as far as I know), and like all software could be buggy. This is beyond the scope of this paper, but might be addressed in the separate paper about ProoVer that has been submitted. I'll pass on this question to the authors of that paper.
 \f1\i0 \
 \
 - Table 5: SATResetCoP 1.0, looks like a typo in the FEQ column\
