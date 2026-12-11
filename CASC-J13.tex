@@ -71,11 +71,11 @@
 \maketitle
 %
 \begin{aug}
-\author[A]{\fnms{Geoff} \snm{Sutcliffe} \ead[label=e1]{geoff@tptp.org} \thanks{Corresponding author. \printead{e1}.}}
-\address[A]{Department of Computer Science, \orgname{University of Miami},
-\cny{USA}\printead[presep={\\}]{e1}}
+\author[A]{\fnms{Anonymous} \snm{Anonymous} \ead[label=e1]{anon@anon.anon} \thanks{Corresponding author. \printead{e1}. Work done Anonymously}}
+\address[A]{Anonymous, \orgname{Anonymous}, \cny{Anonymous}
+\printead[presep={\\}]{e1}}
 \end{aug}
-\runauthor{Sutcliffe}
+\runauthor{Anonymous}
 
 \begin{abstract}
 The CADE ATP System Competition (CASC) is the annual evaluation of fully automatic, classical
@@ -92,7 +92,7 @@ automated theorem proving\sep competition
 \end{frontmatter}
 %--------------------------------------------------------------------------------------------------
 \paragraph{Author contributions:} With the following caveats, the paper was written by 
-the paper author.
+the author.
 The three subsections of Section~\ref{Systems} were written by Nicolas Murzin (FindProof), 
 Olivier Roland (mrs), and Theodore Kim (SUPr).
 Section~\ref{ProoVer} was written in collaboration with Julie Cailler and Simon Guilloud.
@@ -104,6 +104,7 @@ Consent for publication - Not applicable.
 Conflicting interest - The author(s) declare no potential conflicts of interest with respect to 
 the research, authorship, and/or publication of this article.
 Funding statement - Not applicable.
+AI~disclosure - None.
 %--------------------------------------------------------------------------------------------------
 \section{Introduction}
 \label{Introduction}
@@ -496,7 +497,8 @@ problems in the release have not been seen by the entrants.
 The problems have to meet certain criteria to be eligible for use:
 \begin{packed_itemize}
 \item The TPTP tags problems that are designed specifically to be suited or ill-suited to some ATP
-      system, calculus, or control strategy as \textit{biased}.
+      system, calculus, or control strategy as \textit{biased} (typically based on information from
+      the person who contributed the problem).
       They are excluded from the competition.
 \item The problems must be syntactically non-prop\-osi\-tional.
 \item The TPTP uses system performance data in the Thousands of Solutions from Theorem Provers
@@ -563,8 +565,9 @@ Table~\ref{ProblemNumbers} gives the numbers of eligible problems, the maximal n
 be used after taking into account the limitation on very similar problems,
 % (in the context of the numbers of problems used),
 and the numbers of problems used in each division and category.
-As can be seen, the target of 50\% new problems was not met, but there were enough new problems 
-in the TEQ, FEQ, and UEQ categories to expose any excessive tuning to the previous TPTP release.
+As can be seen, the target of 50\% new problems was not met, and in only the FEQ category were 
+there really enough new problems to expose any excessive tuning to the previous TPTP release - see 
+Sections~\ref{THF}, \ref{FOF}, and~\ref{UEQ} for commentary.
 % See Section~\ref{Conclusion} for a plea to the community to submit new problems to the TPTP 
 % problem library.
 
@@ -920,7 +923,7 @@ whether or not the problem was solved,
 whether or not a solution (proof or model) was output,
 the CPU and wall clock times taken to solve the problem and the times taken to output the
 solution (taken from the time stamps prepended to each line of the system's \smalltt{stdout}
-by StarExec's \smalltt{runsolver} utility),
+by te \smalltt{runsolver} utility~\ref{Rou11} used in StarExec),
 and
 the maximal number of parents in any inference.
 The systems are ranked according to the number of problems solved with an acceptable solution 
@@ -959,7 +962,10 @@ The criteria include:
 \item Inference steps must be reasonably fine-grained.
       The maximal number of parents in any inference is considered in this regard.
 \item Translations from one form to another, e.g., FOF to CNF, must be adequately documented.
-\item Proofs should graft in subproofs from external systems.
+\item Proofs should graft on subproofs from external systems. 
+      For example, if a SAT solver is used to show that selected parent clauses are unsatisfiable,
+      the SAT solver's proof steps should be shown as inferences, rather than considered a single
+      ``inference step''.
 \item An unsatisfiable set of ground instances of clauses is acceptable for establishing the
       unsatisfiability of a set of clauses.
 \item Models must be complete, documenting the domain and symbol maps.
@@ -998,8 +1004,14 @@ In addition to the ranking data, other measures are made and presented in the re
       The granularity of a proof is the maximal number of parents in an inference, and the 
       overall granularity is the average over the problems solved with acceptable proof output.
       Granularity is a new measure in \THIS{}. 
-      It was motivated by the very large numbers of parents listed in individual inferences of 
-      \LAST{}, as discussed in the competition report~\cite{Sut26-CASC}.
+      It was motivated by the observed very large numbers of parents listed in inferences of 
+      \LAST{}, as discussed in the competition report~\cite{Sut26-CASC}, in particular the
+      listing of parents that were not used in the inference (see Section~\ref{Requirements}).
+      The granularity measure helps identify inference steps in which unused parents might
+      have been listed.
+      Granularity is also measure of the complexity of an inference step (and it is only one 
+      measure -- there is no claim that it is a complete measure).
+By highlighting 
 %\item In the ISA problem category of the LTB division, the {\em number
 %      of axiom lists} (output of a list of axioms sufficient for a proof)
 %      is counted.
@@ -1109,7 +1121,10 @@ E solved the most TNE problems, largely because it uniquely solved 19 graph theo
 These problems have been in the TPTP problem library since release v3.6.0 from 2008.
 E's developer suggested that the progress was simply due to several bugs being fixed in the 
 higher-order code.
-The new problems were mostly solved by the non-Leo systems.
+While there was only 8\% of new problems, for the non-Leo systems the fraction of new problems 
+solved was comparable to the fraction of problems solved overall.
+While the Leo systems faired poorly on the new problems, the low percentage of new problems 
+means it is not possible to attribute that to excessive tuning to the previous TPTP release.
 
 The granularity figures are not extreme, with the Leos having the highest values.
 Analysis revealed that their higher granularities came from inferences that were calls to the 
@@ -1381,7 +1396,7 @@ SUPr~1.0               &   73  &   73   & 16.7 & 0.05 &  92     & 4.0       & {\
 mrs~0.2.0              &   71  &   79   & 12.6 & 0.05 & 106     & 5.1       & {\tiny /59 } &   23 &  56 &   0 &  18 &  2.5  \\
 VIP~1.718              &   32  &   32   & 26.1 & 0.01 &  34     & 0.0       & {\tiny /0  } &   13 &  19 &   0 &   8 &  \bb{2.0}  \\
 Connect++~0.7.2        &   24  &   64   & 60.0 & 0.04 &  22     & 0.0       & {\tiny /0  } &   27 &  37 &   0 &  13 &  \bb{2.0}  \\
-SATResetCoP~1.0        &   20  &   20   & 70.5 & 0.01 &   3     & 0.0       & {\tiny /0  } &   3A &  17 &   0 &   9 &456.0  \\
+SATResetCoP~1.0        &   20  &   20   & 70.5 & 0.01 &   3     & 0.0       & {\tiny /0  } &    3 &  17 &   0 &   9 &456.0  \\
 SPASS-SCL~0.1.1        &   14  &   14   & 21.9 & 0.01 &  12     & 0.0       & {\tiny /0  } &   14 &   0 &   0 &   0 &  4.7  \\
 Zipperp'n 2.1.9999     &    0  &  192   & 19.6 & 0.18 & 196     & 4.9       & {\tiny /143} &   46 & 146 &   0 &  47 &    -  \\
 \hline
@@ -1442,10 +1457,10 @@ not by SATResetCoP itself. It might not be crucial for the final output.''
 The performances in the two problem categories are well aligned with the overall performance,
 except for LisaST's stronger performance on problems with equality, and SPASS-SCL's zero 
 performance on problems with equality.
-The new problems provided consistent challenges for the systems, with about 20\% of the problems
-being new problems, and for most of the systems about 20\% of the problems solved were new 
-problems.
-The exception is Prover9~2026-6A, for which 17.5\% of the problems solved were new problems.
+The new problems provided consistent challenges for the systems.
+About 20\% of the problems were new problems, and for most of the systems the faction of new 
+problems solved was similar or greater to the fraction of problems solved overall.
+The exception is Prover9~2026-6A.
 Careful analysis by the developers concluded that this is: ``a non-significant point estimate 
 on a 79-problem sample, not evidence of tuning''.
 Only 2 of the 45 problems uniquely solved by Vampire~5.0.1 were new problems.
@@ -1471,7 +1486,7 @@ the other systems.
 \label{FNT}
 
 The FNT division returned to \THIS{} after two years on hiatus.
-The winner from CASC-29 in 2023 was entered as the previous winner.
+Vampire~4.8, the winner from CASC-29 in 2023, was entered as the previous winner.
 Table~\ref{FNTSummary} summarizes the results.
 Vampire~5.0.1 came out ahead of the other systems by a large margin, surpassing Vampire~4.8
 that had come out way ahead in CASC-29.
@@ -1684,8 +1699,12 @@ The average times taken and SotAC values are roughly aligned with the division r
 CSI++ had a high efficiency because it solved many problems quickly, typically through its
 use of E.
 As in the FOF and FNT divisions, Drodi and FindProof had high core usage.
-Vampire~5.0.1 and Prover9 performed best on the new problems, with Prover9 showing the least
-bias towards old problems.
+Vampire~5.0.1 and Prover9 performed best on the new problems. 
+There was only 5\% of new problems, which is not enough to expose any excessive tuning to the 
+previous TPTP release.
+Noting that context, for most of the systems the fraction of new problems solved was significantly 
+less than the fraction of problems solved overall.
+Prover9 showed the least bias towards old problems.
 The granularity values are reasonably low, with Twee and Prover9 having optimal values.
 
 The individual problem results (without considering proof output) show that
@@ -2088,7 +2107,7 @@ that were entered in both.
 
 Prior to \LAST{} the opinion of the CASC panel was the only adjudication of whether systems' 
 proofs were acceptable. 
-These guidelines were set for CASC-J12~\cite{Sut24-CASC-J12}:
+These were the guidelines set for CASC-J12~\cite{Sut24-CASC-J12}:
 \begin{packed_enumerate}
 \item[1.] Proofs must be complete, starting at formulae from the problem, and ending at the 
       conjecture (for axiomatic proofs) or \smalltt{\$false} (for proofs by contradiction, 
@@ -2113,13 +2132,13 @@ An incremental approach was adopted, and the following requirements were added i
       record to document the new symbol.
 \end{packed_enumerate}
 The TPTP4X parser and GDV proof verifier were made available to the 
-systems' developers so that they could check their proofs in using the same tools as were used for 
+systems' developers so that they could check their proofs using the same tools as were used for 
 the competition evaluation (see Section~\ref{Evaluation}).
 Note that there was no requirement for logical correctness, and no proof verification was done.
 
 The impact was interesting, and the data showed that the ATP systems still needed to improve 
 their proofs~\cite{Sut26-CASC}.
-A particular phenomenon observed was that many of the ATP systems' proofs included ``inference 
+A particular phenomenon observed was that many of the systems' proofs included ``inference 
 steps'' that were calls to SAT/ATP/SMT systems that inferred {\tt \$false} to end the refutation.
 These final calls to external systems were typically reported with all the clauses sent to the 
 external system listed as parents -- the most extreme case listed 72367 parent clauses that were 
@@ -2127,12 +2146,12 @@ sent to the external Z3 system!
 A limited analysis revealed that typically only a subset of the listed parents were used by the 
 SAT/ATP/SMT system to infer {\tt \$false}.
 
-To encourage developers to improve their systems' proofs, and avoid the second weakness, the 
-requirements for acceptable proofs were refined in \THIS{}:
+To discourage the listing of unused parents of an inference step, and documentation for proofs
+that make assumptions that are discharged, the requirements for acceptable proofs were refined 
+in \THIS{}:
 \begin{packed_enumerate}
 \item[11.] Inference steps must list exactly those parents that are used in the inference.
-      The granularity measure was added to the results to track the maximal numbers of 
-           parents in the inference steps of proofs.
+      (But see Section~\ref{FutureProofs} below.)
 \item[12.] Proofs that make \smalltt{assumption}s must propagate and eventually discharge the 
       assumptions.
 \end{packed_enumerate}
@@ -2146,27 +2165,18 @@ between \LAST{} and \THIS{}, for systems that had versions entered in both compe
 Loss measures what percentage of the problems solved did not have acceptable proof output:
 \[
 Loss\,\text{\em \%} = 
-\dfrac{Solved - Solns}{Solved}
+\dfrac{Solved - Solns}{Solved} * 100\text{\em \%}
+\hspace{1cm}
+$\Delta$~Loss = \text{\em \THIS{}}\!\left(Loss\,\text{\em \%}\right) -
+                \text{\em \LAST{}}\!\left(Loss\,\text{\em \%}\right)
 \]
-A reduction in Loss, indicated by a negative $\Delta$~Loss, directly indicates improvement.
-
-The Progress column measures that improvement in the context of the numbers of problems
-solved and the numbers of problems in the divisions:
-\[
-Progress = 
-\begin{cases}
-\text{if 0\% Loss both years} , & \text{\em \LAST{}}\!\left(\dfrac{Solns}{Problems}\right) - \text{\em \THIS{}}\!\left(\dfrac{Solns}{Problems}\right) \\[10pt]
-\text{otherwise}              , & \text{\em \LAST{}}\!\left(\dfrac{Solved - Solns}{Problems}\right) - \text{\em \THIS{}}\!\left(\dfrac{Solved - Solns}{Problems}\right)
-\end{cases}
-\]
-The Progress values for systems that had 0\% loss in both years, when $Solved = Solns$ and 
-indicated by a `-' in the $\Delta$~Loss column, are not directly comparable with the others, 
-but do measure progress in acceptable proof production.
-
-There are very definite signs of progress, partiularly in the FOF division.
-Drodi's improvement is salient, with iProver also having significant improvement (again in the
-UEQ division).
-E is noteworthy for having consistently minimal loss, coupled with improved performance.
+Note that $Loss\,\text{\em \%}$ is scaled wrt the numbers of problems {\em Solved}, which means the 
+$Loss\,\text{\em \%}$ values are comparable between the two competitions' different problem sets.
+A reduction in Loss, indicated by a negative $\Delta$~Loss, indicates improvement from \LAST{} to
+\THIS{}.
+There are very definite signs of progress.
+Drodi's improvement stands out in the FOF division, and iProver's in the UEQ division.
+E is noteworthy for having consistently minimal loss.
 As an overall measure, in \LAST{}, 459 of the 3961 proofs from the THF, FOF, and UEQ divisions, 
 i.e.~11.5\%, had syntax or structural flaws.
 The situation improved in \THIS{}, with only 200 of 5065 proofs, i.e.,~3.9\%, having those types
@@ -2175,30 +2185,30 @@ of flaws.
 \begin{table}[htb]
 \caption{Progress in acceptable proof output}
 \label{ProofProgress}
-\begin{tabular}{l|lrrr|lrrr|rr}
+\begin{tabular}{l|lrrr|lrrr|r}
 \hline
-Division    & \bb{\LAST{}}&Problems&    &         & \bb{\THIS{}}&Problems&   &        & $\Delta$ Loss &Progress \\
-System      & Version  & Solved & Solns &  Loss   & Version & Solved & Solns &  Loss  &               &         \\
+Division    & \bb{\LAST{}}&Problems&    &         & \bb{\THIS{}}&Problems&   &        & $\Delta$ Loss  \\
+System      & Version  & Solved & Solns &  Loss   & Version & Solved & Solns &  Loss  &                \\
 \hline
-\bb{THF}    &          &   500 &        &         &         &   400 &        &        &               &          \\
-E           & 3.3.0    &   395 &    375 &  5.06\% & 3.5.1   &   324 &    323 &  0.31\% &       -4.75\% &   3.75\% \\
-Vampire     & 5.0      &   449 &    439 &  2.23\% & 5.0.1   &   352 &    340 &  3.41\% &        1.18\% &  -1.00\% \\
-Leo-III     & 1.7.19   &   242 &    241 &  0.41\% & 1.8.0   &   160 &    137 & 14.38\% &       13.96\% &  -5.55\% \\
+\bb{THF}    &          &   500 &        &         &         &   400 &        &        &                \\
+E           & 3.3.0    &   395 &    375 &  5.06\% & 3.5.1   &   324 &    323 &  0.31\% &       -4.75\% \\
+Vampire     & 5.0      &   449 &    439 &  2.23\% & 5.0.1   &   352 &    340 &  3.41\% &        1.18\% \\
+Leo-III     & 1.7.19   &   242 &    241 &  0.41\% & 1.8.0   &   160 &    137 & 14.38\% &       13.96\% \\
 \hline
-\bb{FOF}    &          &   500 &        &         &         &   400 &        &        &               &          \\
-Drodi       & 4.1.0    &   325 &    210 & 35.38\% & 4.1.1   &   215 &    214 &  0.47\% &      -34.92\% &  22.75\% \\
-iProver     & 3.9.3    &   367 &    278 & 24.25\% & 3.9.3   &   250 &    222 & 11.20\% &      -13.05\% &  10.80\% \\
-Connect++   & 0.6.1    &   102 &      0 &100.00\% & 0.7.2   &    64 &     24 & 62.50\% &      -37.50\% &  10.40\% \\
-E           & 3.3.0    &   364 &    364 &  0.00\% & 3.5.1   &   264 &    264 &  0.00\% &             - &   6.80\% \\
-SPASS-SCL   & 0.1      &    11 &      0 &100.00\% & 0.1.1   &    14 &     14 &  0.00\% &     -100.00\% &   2.20\% \\
-Vampire     & 5.0      &   455 &    455 &  0.00\% & 5.0.1   &   381 &    380 &  0.26\% &        0.26\% &  -0.25\% \\
+\bb{FOF}    &          &   500 &        &         &         &   400 &        &        &                \\
+Drodi       & 4.1.0    &   325 &    210 & 35.38\% & 4.1.1   &   215 &    214 &  0.47\% &      -34.92\% \\
+iProver     & 3.9.3    &   367 &    278 & 24.25\% & 3.9.3   &   250 &    222 & 11.20\% &      -13.05\% \\
+Connect++   & 0.6.1    &   102 &      0 &100.00\% & 0.7.2   &    64 &     24 & 62.50\% &      -37.50\% \\
+E           & 3.3.0    &   364 &    364 &  0.00\% & 3.5.1   &   264 &    264 &  0.00\% &             - \\
+SPASS-SCL   & 0.1      &    11 &      0 &100.00\% & 0.1.1   &    14 &     14 &  0.00\% &     -100.00\% \\
+Vampire     & 5.0      &   455 &    455 &  0.00\% & 5.0.1   &   381 &    380 &  0.26\% &        0.26\% \\
 \hline
-\bb{UEQ}    &          &   300 &        &         &         &   400 &        &        &               &          \\
-iProver     & 3.9.3    &   205 &     62 & 69.76\% & 3.9.3   &   198 &    198 &  0.00\% &      -69.76\% &  47.67\% \\
-Twee        & 2.6.0    &   258 &    258 &  0.00\% & 2.7     &   286 &    286 &  0.00\% &             - &  14.50\% \\
-E           & 3.3.0    &   222 &    222 &  0.00\% & 3.5.1   &   255 &    255 &  0.00\% &             - &  10.25\% \\
-Vampire     & 5.0      &   263 &    263 &  0.00\% & 5.0.1   &   370 &    370 &  0.00\% &             - &  -4.83\% \\
-Drodi       & 4.1.0    &   121 &    121 &  0.00\% & 4.1.1   &   163 &    163 &  0.00\% &             - &  -0.42\% \\
+\bb{UEQ}    &          &   300 &        &         &         &   400 &        &        &                \\
+iProver     & 3.9.3    &   205 &     62 & 69.76\% & 3.9.3   &   198 &    198 &  0.00\% &      -69.76\% \\
+Twee        & 2.6.0    &   258 &    258 &  0.00\% & 2.7     &   286 &    286 &  0.00\% &             - \\
+E           & 3.3.0    &   222 &    222 &  0.00\% & 3.5.1   &   255 &    255 &  0.00\% &             - \\
+Vampire     & 5.0      &   263 &    263 &  0.00\% & 5.0.1   &   370 &    370 &  0.00\% &             - \\
+Drodi       & 4.1.0    &   121 &    121 &  0.00\% & 4.1.1   &   163 &    163 &  0.00\% &             - \\
 \hline
 \end{tabular}
 \end{table}
@@ -2220,7 +2230,7 @@ Analysis after \THIS{} revealed that many proofs had ill-formed documentation in
 The \THIS{} panel ruled that the documentation of the required format for these records was 
 inadequate, and thus those flawed proofs were counted.
 The documentation has been improved for these two points and more, and more precise requirements 
-have became possible.
+have become possible.
 These are given in requirements 9', 10', 14, and 15 below.
 
 Discussions during the IJCAR 2026 conference that hosted \THIS{} led to the conclusion that 
@@ -2279,8 +2289,8 @@ made available to the systems' developers so that they can check their proofs.
 This can be done online in SystemOnTSTP.\footnote{%
 \href{https://tptp.org/cgi-bin/SystemOnTSTP}{\tt tptp.org/cgi-bin/SystemOnTSTP}}
 These more rigorous requirements for proofs in CASC resonate with the ProoVer proof verifier 
-competition that was held as a companion competition to \THIS{}.
-ProoVer is described in Section~\ref{ProoVer}.
+competition that was held as a companion competition to \THIS{},
+described in Section~\ref{ProoVer}.
 
 %--------------------------------------------------------------------------------------------------
 \subsection{Acceptable Models}
@@ -2456,6 +2466,8 @@ Despite the continued dominance of the Vampire systems, the developer and user c
 remained engaged with CASC.
 A key to this is CASC's stimulating and interactive nature: a live competition run during one day 
 of the conference that provides opportunities for developers, users, and observers to interact.
+For \NEXT{} when vibe-coded systems come into play there will be some new excitement and possible
+upsets, including vibe-coded systems that can realistically compete against Vampire.
 
 While the design of CASC is mature and stable, each year's experiences lead to ideas for changes
 and improvements.
