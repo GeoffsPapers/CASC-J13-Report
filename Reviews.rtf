@@ -1,0 +1,200 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2908
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fnil\fcharset0 Menlo-Bold;\f1\fnil\fcharset0 Menlo-Regular;\f2\fnil\fcharset0 Menlo-Italic;
+\f3\fswiss\fcharset0 Helvetica-Oblique;\f4\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;\red0\green0\blue0;}
+{\*\expandedcolortbl;;\csgray\c0;}
+\margl1440\margr1440\vieww16860\viewh16000\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\b\fs28 \cf0 Reviewer: 1\
+
+\f1\b0 \
+Comments to the Author\
+The submission describes the CASC-J13 ATP system competition.\
+\
+CASC is a yearly competitive event for ATP system for which a report is published in EAI in recent years.\
+\
+The paper presents the generic rules of CASC and the precise rules of CASC-J3, the entrants, the benchmarks, the results, a focus on remarkable systems and a focus on acceptable proofs. A short description of the ProoVer side-competition is also provided.\
+\
+The content of the paper is quite interesting. I have a few small remarks until section 8, and a more critical one regarding that section.\
+\
+Section 3.2\
+\
+The authors wrote:\
+"The TPTP tags problems that are designed specifically to be suited or ill-suited to some ATP system, calculus, or control strategy as biased. They are excluded from the competition."\
+How do you detect that?\
+\
+
+\f2\i *** I get that information from the contributors of the problems. I have noted that in the text.
+\f1\i0 \
+\
+At the end of the section, regarding new benchmarks, the authors wrote:\
+"but there were enough new problems in the TEQ, FEQ, and UEQ categories to expose any excessive tuning to the previous TPTP release."\
+According to table 3, the ratios of new benchmarks in those categories are respectively of 10%, 26% and 5%. While the ratio is probably OK for FEQ, it is rather small for TEQ and UEQ, thus I wonder if the new benchmarks are really sufficient to avoid excessing tuning.\
+\
+*** 
+\f2\i The reviewer is right! I did some more careful analysis, and have made comments in the relevant sections.
+\f1\i0 \
+\
+Section 3.3\
+\
+Could the authors give the rationale behind considering only the wall clock time, and not at all the CPU-time?\
+\
+*** 
+\f2\i As is explained there "so it can be advantageous to use all the cores on the CPU". This encourages development of techniques that take advantage of modern multi-core hardware.
+\f1\i0 \
+\
+Section 5\
+\
+Provide a reference for runsolver (JSAT system description).\
+\
+*** 
+\f2\i Done
+\f1\i0 \
+\
+Section 6\
+\
+Vampire 5.0.1 ranked first in all divisions, with quite a margin.\
+\
+Could you comment the domination of a single system on CASC?\
+\
+*** 
+\f2\i There is not much to say - they are good, and have many people working on the syste, That said, I expect we'll see some upsets in 2027 when vibe-coded systems come into play. I have made a comment to that effect in the conclusion.
+\f1\i0 \
+\
+Did you consider to put in hiatus the participation of Vampire to the competition (i.e. to move it to the demonstration division) to foster the development of the other systems?\
+\
+*** 
+\f2\i Yes, I have considered something like that: a "Vampire vs The Rest" division. I would never prevent any system from entering CASC - that is contrary to the spirit of CASC and competition in general.
+\f1\i0  \
+\
+Section 8\
+\
+The authors introduce the notion of granularity: "The granularity of a proof is the maximal number of parents in an inference, and the overall granularity is the average over the problems solved with acceptable proof output."\
+That measure is claimed to be used to check the following rule:\
+"Inference steps must list exactly those parents that are used in the inference."\
+"The granularity measure was added to the results to track the maximal numbers of parents in the inference steps of proofs."\
+\
+*** 
+\f2\i That last sentence did not capture what is intended. I have made it more explicit: "The granularity measure helps identify inference steps for which unused parents might have been listed."
+\f1\i0 \
+\
+I do not believe that the granularity is a proxy to measure the quality of the inference steps in the proof.\
+\
+*** 
+\f2\i The "quality" of an inference step is a nebulous notion. But I agree that granularity is just one feature of the "complexity" of an inference step. I have acknowledged that by saying "Granularity is also measure of the complexity of an inference step (and it is only one measure -- there is no claim that it is a complete measure)."
+\f1\i0 \
+\
+The section 8.3 emphasizes that it can be a challenge to minimize (for set inclusion) those parents.\
+The granularity measures a minimality for cardinality of those parents.\
+As such, I would encourage the authors to better justify that measure.\
+\
+*** 
+\f2\i As noted above, I have added "The granularity measure helps identify inference steps for which unused parents might have been listed."
+\f1\i0 \
+\
+In Table 8, I do not think that columns \\delta Loss and Progress are meaningful.\
+The authors are comparing apples and oranges here: the benchmarks are not the same for CASC-30 and CASC-J13. As such, there is no fair way to combine the results obtained during the two events. I would drop those two columns from the final version of the paper.\
+\
+*** 
+\f2\i On reflection, I agree "Progress" might not be meaningful. I have removed it. I have explained why 
+\f3 \cf2 \uc0\u8710   
+\f2 \cf0 Loss makes sense: "Note that Loss % is scaled wrt the numbers of problems Solved, which means the Loss % values are comparable between the two competitions' different problem sets.\
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+\cf0 A reduction in Loss, indicated by a negative 
+\f3 \cf2 \uc0\u8710   
+\f2 \cf0 Loss, indicates improvement from CASC-30 to CASC-J13."
+\f1\i0 \
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+\cf0 \
+
+\f0\b Reviewer: 2\
+
+\f1\b0 \
+Comments to the Author\
+The paper summarizes the results, status, and progress of CASC (CADE ATP System Competition). The main novelties in this iteration are changes in divisions (TFA, EPR, FNT). The competition enforced stricter proof rules for the inference setps and assumptions while allowing an opt out for developers announcing that they do not support \'93certificates as feature\'94. The competition introduces a new perfomance measure for proofs, so-called granularity. The granularity of a proof is the maximal number of parents in an inference and the overall the average over the problems solved with acceptable proof output, which was introduced as the previous iteration had a proof with extreme outlier (high number of clauses in a single step). Overall systems emitted less flawed proofs and some showed notable improvements, indicating that certified solving is quite valuable to the community and provides a quite useful tool to the submitters to establish more reliable systems. Moreover, the competition ran a proof-verification competition along CASC, with notably 10 verifier submissions and a special \'93safest\'94 award. Interestingly, the competition attracted a few newcomers and a progress measure is considered to establish\
+\
+Overall, the present paper is fine in its current form and I have only minor remarks.\
+\
+\ul Comments/Minors:\
+\ulnone \
+- It was not entirely clear to me whether the progress is measured in terms of different problem sets? If I understand correctly, that is actually the case, so maybe clarify this in the table caption?\
+\
+*** 
+\f2\i I have made the clear with: "Note that Loss % is scaled wrt the numbers of problems Solved, which means the Loss % values are comparable between the two competitions' different problem sets.\
+A reduction in Loss, indicated by a negative 
+\f4\i0 \cf2 \uc0\u8710   
+\f2\i \cf0 Loss, indicates improvement from CASC-30 to CASC-J13."
+\f1\i0 \
+\
+- Table 8: Progress measure is a bit confusing in value. Why do solvers get a negative value if they solve much more instances? and the loss negative if more are.\
+\
+*** TO DO\
+\
+- Granularity: does it make sense to report min,mean,median as well. From the competition standpoint the max is the main relevant one, but maybe could become more interesting in combination with external expenses?\
+\
+*** 
+\f2\i It would be interesting, but I feel that would place too much emphasis on the value in the results tables. 
+\f1\i0 \
+\
+- Is there an idea in the community how to gain more instances?\
+\
+*** 
+\f2\i See the last sentence of the conclusion: "The automated reasoning community is encouraged to continue making contributions of all types of problems.
+\f1\i0 "\
+\
+- Abbreviation Solns was not immediately clear to me, especially not when just looking at the tables, which did not contain measures in the captions.\
+\
+*** 
+\f2\i This is clear from the first sentence of Section 8: "The result tables below give the number of problems solved with an acceptable solution output, the number of problems solved without considering solution output, the average wall clock time taken over the problems solved, ...".
+\f1\i0 \
+\
+- FNT: maybe a short note that Vampire 8.2 is from CASC-29?\
+\
+*** 
+\f2\i I have reworded to "Vampire~4.8, the winner from CASC-29 in 2023, was entered as the previous winner."
+\f1\i0 \
+\
+- The formulation \'93Proofs should graft in subproofs from external systems.\'94 was not entirely clear to me what that really meant.\
+\
+*** 
+\f2\i I have added an explanatory note: "For example, if a SAT solver is used to show that selected parent clauses are unsatisfiable, the SAT solver's proof steps should be shown as inferences, rather than considered a single ``inference step''."
+\f1\i0 \
+\
+- I\'92m wondering whether it would be interesting to have DOIs for submitters for their artifacts/software.\
+\
+*** 
+\f2\i Nice idea. I would like to have references with DOIs for all the systems. Unfortunately on a few have Zenodo entries, some others have Github pages, and some have nothing. I don't want to have uneven referencing for the systems, and I don't want impose more work on the developers. Note that all the systems' sources and descriptions (with relevant refernces) are on the competition website.
+\f1\i0 \
+\
+- if there are less extreme outliers as in the previous iterations more details could be interesting?\
+\
+*** 
+\f2\i Not exactly sure what is meant here. The results commentaries do point out interesting cases and measures.
+\f1\i0 \
+\
+- Are the certificate checkers themselves verified or could they be easily buggy as well? Is this a relevant case?\
+\
+*** 
+\f2\i The checkers are not verified (as far as I know), and like all software could be buggy. This is beyond the scope of theis paper, but might be addressed in the separate paper about ProoVer that has been submitted. I'll pass on this question to the authors of that paper.
+\f1\i0 \
+\
+- Table 5: SATResetCoP 1.0, looks like a typo in the FEQ column\
+\
+*** 
+\f2\i It's in the FNE column. Whoops! Fixed.
+\f1\i0 \
+\
+- Possible typos: \'93have became\'94\
+\
+*** 
+\f2\i Fixed.
+\f1\i0 \
+\
+- ProoVer: are there additional insights into the 9 removed proofs?\
+\
+*** 
+\f2\i There is a separate paper about ProoVer submitted. Thats where all the details are explained. I will ask the authors if it is on track for acceptance, and will add a reference if I can.\
+
+\f1\i0 \
+}
